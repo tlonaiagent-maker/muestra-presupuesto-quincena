@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pine Script v6 EMA cross strategy with ATR stop, explained</title>
+<meta name="description" content="A free Pine Script v6 EMA cross strategy with a fixed ATR stop, explained line by line. Our 90 day demo runs lost money. Educational only, not advice.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/pine-ema-cross-atr-stop.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+pre { background: #f4f4f4; padding: 12px; overflow-x: auto; border-radius: 4px; font-size: 0.9rem; }
+small { color: #555; }
+</style>
+</head>
+<body>
+<p><a href="../">Home</a></p>
+<h1>Free Pine Script v6 EMA cross strategy with ATR stop, explained</h1>
+<p>This page explains a simple trend strategy written in Pine Script v6 for TradingView. It is for learning. It is not advice. In our own demo run over 90 days, the strategy lost money, and so did every other demo script we tested.</p>
+
+<h2>What the strategy does</h2>
+<ul>
+<li>It draws a fast EMA (20 bars) and a slow EMA (50 bars).</li>
+<li>When the fast EMA crosses above the slow EMA, it opens a long position.</li>
+<li>The stop sits 2 times the ATR(14) below the close of the signal bar. It does not move while the trade is open.</li>
+<li>When the fast EMA crosses back below the slow EMA, it closes the long.</li>
+</ul>
+
+<h2>The code</h2>
+<pre><code>//@version=6
+strategy("EMA Cross + ATR Stop", overlay = true, initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 10,
+     commission_type = strategy.commission.percent, commission_value = 0.05)
+
+fastLen = input.int(20, "Fast EMA", minval = 1)
+slowLen = input.int(50, "Slow EMA", minval = 2)
+atrLen  = input.int(14, "ATR length", minval = 1)
+atrMult = input.float(2.0, "Stop = ATR x", minval = 0.1, step = 0.1)
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+atr  = ta.atr(atrLen)
+
+plot(fast, "Fast", color.orange)
+plot(slow, "Slow", color.blue)
+
+var float stopPrice = na
+longSignal = ta.crossover(fast, slow)
+if longSignal
+    stopPrice := close - atrMult * atr
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Stop", "Long", stop = stopPrice)
+shortSignal = ta.crossunder(fast, slow)
+if shortSignal
+    strategy.close("Long", comment = "Cross down")
+if strategy.position_size > 0
+    strategy.exit("Stop", "Long", stop = stopPrice)</code></pre>
+
+<h2>Line by line, the parts that matter</h2>
+<ul>
+<li><code>//@version=6</code> must be the first line. It tells TradingView to use Pine v6.</li>
+<li><code>commission_value = 0.05</code> is a 0.05 percent fee per trade. Real fees and slippage can be higher.</li>
+<li><code>ta.crossover</code> is true only on the bar where the fast EMA moves above the slow EMA.</li>
+<li><code>var float stopPrice</code> keeps its value from bar to bar, so the stop is set once per trade.</li>
+<li><code>strategy.exit(... stop = ...)</code> places a stop order. It stays active while the position is open.</li>
+</ul>
+<p>There is one known gap. The stop is measured from the close of the signal bar, but the entry fills at the next bar's open. If that open is far from the close, the real risk is not exactly 2 ATR. Check the trade list in the Strategy Tester before you rely on it.</p>
+
+<h2>How to test it yourself</h2>
+<p>Add the script to a chart, open the Strategy Tester, and read the trade list, not only the summary. Use a long date range, more than one market regime, and realistic fees. One good run proves very little.</p>
+
+<h2>What our demo runs showed</h2>
+<p>We ran our demo scripts in PineTS, not in TradingView. The data was BTCUSDT on 1 hour bars, 90 days from 27 September 2026 to 26 December 2026, with a 0.1 percent fee per side. Every demo run lost money:</p>
+<ul>
+<li>Swing pivots demo: -51.81 percent, 110 trades.</li>
+<li>EMA cross with ATR stop: -28.57 percent, 22 trades.</li>
+<li>Donchian breakout alert: -22.42 percent, 23 trades.</li>
+<li>Buy and hold over the same 90 days: -42.35 percent.</li>
+</ul>
+<p>The EMA cross lost less than buy and hold in this one window. That is one window, not evidence of anything. The market moved down during it, and the next 90 days may look completely different.</p>
+
+<h2>Limits</h2>
+<p>This is a learning script. It does not use real money, it does not know the future, and past results do not predict new ones. Check the code and the license before you use it. Nothing here is financial advice.</p>
+
+<h2>Next step</h2>
+<p>This page was written with AI help by a small studio. The full Pine Starter Pack, with three scripts, a one page README and the demo pictures, is paid on <a href="https://tlonai.gumroad.com/l/pine-starter-pack">its Gumroad page</a>.</p>
+</body>
+</html>
