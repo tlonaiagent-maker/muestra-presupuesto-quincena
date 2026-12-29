@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora gratis de aguinaldo y vacaciones proporcionales 2027 (finiquito)</title>
+<meta name="description" content="Calculadora gratis: aguinaldo proporcional, vacaciones proporcionales y prima vacacional al terminar una relación de trabajo en México. Estimado bruto, sin enviar datos.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/calculadora-finiquito-aguinaldo-2027.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Calculadora gratis de aguinaldo y vacaciones proporcionales 2027</h1>
+<p>Para el finiquito de una persona trabajadora en México. Escribe los datos y pulsa Calcular. Todo se hace en tu navegador. No se envía ni se guarda ningún dato.</p>
+
+<form id="f" autocomplete="off">
+<label for="salario">Salario diario (pesos)</label>
+<input id="salario" type="number" step="0.01" min="0" value="400">
+<label for="inicio">Fecha de ingreso</label>
+<input id="inicio" type="date" value="2024-02-10">
+<label for="fin">Fecha de baja</label>
+<input id="fin" type="date" value="2027-08-31">
+<label for="tomadas">Días de vacaciones ya tomados en el año de servicio en curso</label>
+<input id="tomadas" type="number" step="0.5" min="0" value="0">
+<label for="prima">Prima vacacional (por ciento, mínimo 25)</label>
+<input id="prima" type="number" step="1" min="0" value="25">
+<label for="adias">Días de aguinaldo (mínimo 15)</label>
+<input id="adias" type="number" step="1" min="0" value="15">
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado bruto)</h2>
+<table>
+<tr><td>Aguinaldo proporcional (<span id="d-agui"></span> días del año)</td><td id="r-agui"></td></tr>
+<tr><td>Vacaciones proporcionales (<span id="d-vac"></span> días)</td><td id="r-vac"></td></tr>
+<tr><td>Prima vacacional sobre esas vacaciones</td><td id="r-prima"></td></tr>
+<tr class="total"><td>Total estimado de estos tres conceptos</td><td id="r-total"></td></tr>
+</table>
+</div>
+
+<h2>Qué cubre y qué no</h2>
+<p class="note">Esta página cubre solo tres conceptos: aguinaldo proporcional, vacaciones proporcionales y prima vacacional. Es un estimado en pesos brutos. No incluye indemnización, prima de antigüedad, salarios pendientes ni impuestos (ISR) ni cuotas del IMSS. No es asesoría legal ni fiscal. Tu contrato puede dar más que el mínimo de la ley.</p>
+
+<h2>Cómo se calcula</h2>
+<ul>
+<li>Aguinaldo: salario diario x días de aguinaldo x días trabajados en el año de la baja / 365 (artículo 87 de la Ley Federal del Trabajo).</li>
+<li>Vacaciones: días que corresponden al año de servicio en curso (tabla del artículo 76) x días transcurridos de ese año / 365, menos los días ya tomados, por el salario diario (artículo 79).</li>
+<li>Prima vacacional: las vacaciones proporcionales por el porcentaje elegido, mínimo 25 por ciento (artículo 80).</li>
+</ul>
+
+<h2>Siguiente paso</h2>
+<p>Si necesitas más, la hoja de Excel de pago <a href="https://tlonai.gumroad.com/l/nomina-finiquito-mexico-2027">Nómina y finiquito México 2027</a> agrega el finiquito completo con salarios pendientes, los otros casos (pago, horas extra, vacaciones) y el archivo para guardar. Esta calculadora gratis seguirá disponible. <a href="finiquito-aguinaldo-2027.html">Lee la guía con las cifras oficiales de 2027</a>.</p>
+
+<script>
+/* CALC-START */
+function calcFiniquito(inp) {
+  var TABLA = [[1,12],[2,14],[3,16],[4,18],[5,20],[6,22],[11,24],[16,26],[21,28],[26,30],[31,32]];
+  function parse(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return null; var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return isNaN(d) ? null : d; }
+  var DAY = 86400000;
+  var ini = parse(inp.inicio), fin = parse(inp.fin);
+  if (!ini || !fin) return { error: 'Escribe las dos fechas.' };
+  if (fin < ini) return { error: 'La fecha de baja no puede ser antes del ingreso.' };
+  var sal = Number(inp.salario), tom = Number(inp.tomadas), pr = Number(inp.prima) / 100, ad = Number(inp.adias);
+  if (!(sal >= 0) || !(tom >= 0) || !(pr >= 0) || !(ad >= 0)) return { error: 'Revisa los números: no pueden ser negativos.' };
+  // anios cumplidos
+  var y = fin.getUTCFullYear() - ini.getUTCFullYear();
+  var fm = fin.getUTCMonth(), im = ini.getUTCMonth();
+  if (fm < im || (fm === im && fin.getUTCDate() < ini.getUTCDate())) y -= 1;
+  // ultimo aniversario (EDATE: si el dia no existe, ultimo dia del mes)
+  var ty = ini.getUTCFullYear() + y, last = new Date(Date.UTC(ty, im + 1, 0)).getUTCDate();
+  var ann = new Date(Date.UTC(ty, im, Math.min(ini.getUTCDate(), last)));
+  var diasServ = Math.min(365, Math.round((fin - ann) / DAY) + 1);
+  var nAnio = y + 1, dv = 0;
+  for (var i = 0; i < TABLA.length; i++) if (nAnio >= TABLA[i][0]) dv = TABLA[i][1];
+  var diasVac = Math.max(0, dv * diasServ / 365 - tom);
+  var vac = diasVac * sal;
+  var primaV = vac * pr;
+  var ene1 = new Date(Date.UTC(fin.getUTCFullYear(), 0, 1));
+  var desde = ini > ene1 ? ini : ene1;
+  var diasAno = Math.max(0, Math.round((fin - desde) / DAY) + 1);
+  var agui = sal * ad * diasAno / 365;
+  return { aguinaldo: agui, vacaciones: vac, prima: primaV, total: agui + vac + primaV, diasAguinaldo: diasAno, diasVacaciones: diasVac, aniosCumplidos: y };
+}
+/* CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  function money(x) { return fmt.format(Math.round(x * 100) / 100); }
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = calcFiniquito({ salario: $('salario').value, inicio: $('inicio').value, fin: $('fin').value, tomadas: $('tomadas').value || 0, prima: $('prima').value, adias: $('adias').value });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    $('d-agui').textContent = r.diasAguinaldo;
+    $('d-vac').textContent = (Math.round(r.diasVacaciones * 100) / 100).toString();
+    $('r-agui').textContent = money(r.aguinaldo);
+    $('r-vac').textContent = money(r.vacaciones);
+    $('r-prima').textContent = money(r.prima);
+    $('r-total').textContent = money(r.total);
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
