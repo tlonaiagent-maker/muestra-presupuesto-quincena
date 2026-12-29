@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presupuesto por quincena: cómo repartir tus gastos si cobras cada 15 días</title>
+<meta name="description" content="Cómo armar un presupuesto si cobras cada 15 días: cuatro pasos, una fórmula para Excel y un ejemplo con números inventados.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/presupuesto-quincena.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+pre { background: #f4f4f4; padding: 12px; overflow-x: auto; border-radius: 4px; }
+small { color: #555; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Presupuesto por quincena: cómo repartir tus gastos si cobras cada 15 días</h1>
+<p>Si cobras cada 15 días, el mes no es la unidad correcta. La renta suele salir en una quincena, la luz en otra, y a fin de mes parece que el dinero se acabó antes de tiempo. Un presupuesto por quincena resuelve eso: cada pago se asigna a la quincena en la que de verdad sale.</p>
+
+<h2>Paso 1: lista tus gastos fijos y su fecha</h2>
+<p>Escribe cada gasto que se repite: renta, luz, agua, internet, celular, transporte y colegiatura. Al lado, anota el día del mes en que se paga. Si el día cae entre el 1 y el 15, va en la quincena 1. Si cae entre el 16 y el 31, va en la quincena 2.</p>
+
+<h2>Paso 2: separa tarjetas y deudas</h2>
+<p>El pago mínimo de cada tarjeta o crédito va en la quincena de su fecha límite. No lo mezcles con los fijos. Un pago de tarjeta olvidado suele costar más que un recibo de luz atrasado, así que conviene verlo aparte.</p>
+
+<h2>Paso 3: aparta el ahorro antes de gastar</h2>
+<p>Pon una cantidad fija de ahorro en cada quincena, aunque sea pequeña. Lo que el presupuesto aparta primero no se pierde en los gastos chicos de la semana.</p>
+
+<h2>Paso 4: calcula lo que sobra</h2>
+<p>La fórmula es esta:</p>
+<pre><code>Sobra = Ingreso - Fijos - Tarjetas - Ahorro</code></pre>
+<p>En una hoja de cálculo, pon el Ingreso en D5, los Fijos en E5, las Tarjetas en F5 y el Ahorro en G5. En H5 escribe:</p>
+<pre><code>=D5-E5-F5-G5</code></pre>
+<p>Para ver el acumulado del año, en I5 escribe:</p>
+<pre><code>=SUM(H$5:H5)</code></pre>
+<p>Arrastra las dos fórmulas hacia abajo, una fila por quincena.</p>
+
+<h2>Ejemplo con números inventados</h2>
+<p>Supongamos que cobras 9,000 pesos en la quincena 1 y 7,000 pesos en la quincena 2. Tus fijos son 6,300 pesos en la primera (renta y luz) y 1,750 en la segunda. Tus tarjetas son 1,100 en la primera y 800 en la segunda. Apartas 400 pesos de ahorro en cada quincena.</p>
+<p>Quincena 1: 9,000 - 6,300 - 1,100 - 400 = <strong>1,200 pesos</strong> de sobra.</p>
+<p>Quincena 2: 7,000 - 1,750 - 800 - 400 = <strong>4,050 pesos</strong> de sobra.</p>
+<p>Lo que sobra no es dinero libre. Antes de gastarlo, revisa si ya tiene que cubrir algo que no es mensual: una reparación del coche, una cuota anual o un regalo. Si no lo cubre, el mes que sigue la cuenta no cuadra.</p>
+
+<h2>Lo que una hoja no hace</h2>
+<p>Una hoja no sube tus ingresos ni te asegura ahorro. Solo ordena tus números para que veas en qué quincena el dinero se acaba. Este texto es una guía general. No es asesoría financiera ni fiscal.</p>
+
+<h2>Descarga y siguiente paso</h2>
+<p>Esta guía la hicimos con ayuda de IA en un estudio pequeño. La hoja completa, con Fijos, Deudas, Ahorro, Aguinaldo y Resumen por mes, es de pago en <a href="https://tlonai.gumroad.com/l/presupuesto-por-quincena">su página de Gumroad</a>, y la <a href="../">muestra gratis de la hoja Quincenas</a> sirve para probar antes.</p>
+</body>
+</html>
