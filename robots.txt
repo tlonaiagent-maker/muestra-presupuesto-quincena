@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/sitemap.xml
