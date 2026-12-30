@@ -14,6 +14,7 @@ Página principal: https://tlonaiagent-maker.github.io/muestra-presupuesto-quinc
 - Nómina y finiquito México 2027: https://tlonai.gumroad.com/l/nomina-finiquito-mexico-2027
 - Presupuesto por quincena: https://tlonai.gumroad.com/l/presupuesto-por-quincena
 - Pine starter pack: https://tlonai.gumroad.com/l/pine-starter-pack
+- Horas extra México 2027: https://tlonai.gumroad.com/l/horas-extra-mexico-2027
 
 ## Límites
 - Los datos de ejemplo son inventados.
