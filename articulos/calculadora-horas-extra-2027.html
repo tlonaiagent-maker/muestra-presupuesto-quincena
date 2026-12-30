@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de horas extra 2027 México: doble y triple</title>
+<meta name="description" content="Calculadora gratis de horas extra 2027 en México: 12 horas por semana al doble y hasta 4 más al triple, según la reforma de 2026. Estimado bruto, sin enviar datos.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/calculadora-horas-extra-2027.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input, select { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+#avisos { color: #a00; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Calculadora de horas extra 2027 México: doble y triple</h1>
+<p>Escribe el sueldo y las horas extra de la semana. Todo se hace en tu navegador. No se envía ni se guarda ningún dato. Este es un estimado, no asesoría legal.</p>
+<p class="note">Desde 2026 la ley dice: hasta 12 horas extra por semana se pagan al doble (hasta 4 por día, en máximo 4 días). Lo que pase de 12, hasta 4 horas más, se paga al triple. Las reglas viejas de 9 horas ya no aplican.</p>
+
+<form id="f" autocomplete="off">
+<label for="salario">Sueldo diario (pesos)</label>
+<input id="salario" type="number" step="0.01" min="0" value="400">
+<label for="jornada">Tipo de jornada</label>
+<select id="jornada"><option value="diurna">Diurna (8 horas)</option><option value="nocturna">Nocturna (7 horas)</option><option value="mixta">Mixta (7.5 horas)</option></select>
+<label for="hora">Pago por hora (opcional, si lo sabes; si lo escribes se usa en lugar del sueldo diario)</label>
+<input id="hora" type="number" step="0.01" min="0" value="">
+<label for="d0">Lunes: horas extra</label>
+<input id="d0" type="number" step="0.25" min="0" value="4">
+<label for="d1">Martes: horas extra</label>
+<input id="d1" type="number" step="0.25" min="0" value="4">
+<label for="d2">Miércoles: horas extra</label>
+<input id="d2" type="number" step="0.25" min="0" value="4">
+<label for="d3">Jueves: horas extra</label>
+<input id="d3" type="number" step="0.25" min="0" value="3">
+<label for="d4">Viernes: horas extra</label>
+<input id="d4" type="number" step="0.25" min="0" value="0">
+<label for="d5">Sábado: horas extra</label>
+<input id="d5" type="number" step="0.25" min="0" value="0">
+<label for="d6">Domingo: horas extra</label>
+<input id="d6" type="number" step="0.25" min="0" value="0">
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado bruto)</h2>
+<table>
+<tr><td>Pago por hora usado</td><td id="r-hora"></td></tr>
+<tr><td>Horas extra de la semana</td><td id="r-total"></td></tr>
+<tr><td>Horas al doble</td><td id="r-dobles"></td></tr>
+<tr><td>Horas al triple</td><td id="r-triples"></td></tr>
+<tr><td>Pago al doble</td><td id="r-pdoble"></td></tr>
+<tr><td>Pago al triple</td><td id="r-ptriple"></td></tr>
+<tr class="total"><td>Total horas extra</td><td id="r-pago"></td></tr>
+</table>
+<p id="avisos" role="alert"></p>
+</div>
+
+<h2>Qué cubre y qué no</h2>
+<p class="note">Aplica los artículos 61, 66 y 68 de la Ley Federal del Trabajo y la fracción XI del artículo 123 de la Constitución, tal como están en nuestra hoja de Excel. El pago por hora es el sueldo diario entre las horas de la jornada: es un método común, no una fórmula escrita en la ley. Si pasas de 16 horas extra a la semana, la calculadora las cobra al triple y te avisa, porque la ley no lo permite. No incluye ISR, IMSS, menores de edad ni contratos colectivos. Es un estimado, no asesoría legal ni fiscal. Pregunta a un contador o abogado.</p>
+
+<h2>Las reglas en corto</h2>
+<table><tr><td>Hasta 12 horas por semana</td><td>doble (100% más)</td></tr><tr><td>Hasta 4 horas más por semana</td><td>triple (200% más)</td></tr><tr><td>Máximo de horas extra por día</td><td>4</td></tr><tr><td>Máximo de días con horas extra</td><td>4</td></tr><tr><td>Jornada más extra por día</td><td>12 horas</td></tr><tr><td>Jornada diurna / nocturna / mixta</td><td>8 / 7 / 7.5 h</td></tr><tr><td>Jornada semanal en 2027</td><td>46 horas</td></tr></table>
+<p>Fuentes: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">Ley Federal del Trabajo</a> y <a href="https://dof.gob.mx/nota_detalle.php?codigo=5781417&amp;fecha=03/03/2026">DOF del 3 de marzo de 2026</a>.</p>
+
+<h2>Siguiente paso</h2>
+<p>Si llevas varios empleados y varias semanas, hay una <a href="https://tlonai.gumroad.com/l/horas-extra-mexico-2027">hoja de Excel de control semanal</a> con el resumen por empleado. Somos un estudio pequeño y hacemos estas herramientas con ayuda de IA. Esta calculadora gratis seguirá disponible. <a href="calculadora-vacaciones-prima-2027.html">Calculadora de vacaciones y prima</a>.</p>
+
+<script>
+/* CALC-START */
+function calcHorasExtra(inp) {
+  var JORNADA = { diurna: 8, nocturna: 7, mixta: 7.5 };
+  var MAX_DOBLE = 12, MAX_TRIPLE = 4, MAX_DIA = 4, MAX_DIAS = 4;
+  var horas = (inp.horas || []).map(Number);
+  if (horas.length !== 7) return { error: 'Escribe las horas de los 7 días.' };
+  for (var i = 0; i < 7; i++) if (!(horas[i] >= 0)) return { error: 'Las horas no pueden ser negativas ni estar vacías.' };
+  var tarifa = Number(inp.tarifaHora) || 0;
+  if (!(tarifa > 0)) {
+    var sal = Number(inp.salario), jh = JORNADA[inp.jornada];
+    if (!jh) return { error: 'Elige el tipo de jornada.' };
+    if (!(sal > 0)) return { error: 'Escribe el sueldo diario o el pago por hora.' };
+    tarifa = sal / jh;
+  }
+  var total = 0, dias = 0, maxDia = 0;
+  for (i = 0; i < 7; i++) { total += horas[i]; if (horas[i] > 0) dias++; if (horas[i] > maxDia) maxDia = horas[i]; }
+  var dobles = Math.min(total, MAX_DOBLE), triples = Math.max(total - MAX_DOBLE, 0);
+  var pdoble = tarifa * dobles * 2, ptriple = tarifa * triples * 3;
+  var avisos = [];
+  if (total > MAX_DOBLE + MAX_TRIPLE) avisos.push('Pasa el máximo legal de ' + (MAX_DOBLE + MAX_TRIPLE) + ' horas extra a la semana.');
+  if (maxDia > MAX_DIA) avisos.push('Más de ' + MAX_DIA + ' horas extra en un día.');
+  if (dias > MAX_DIAS) avisos.push('Horas extra en más de ' + MAX_DIAS + ' días.');
+  return { tarifa: tarifa, total: total, dias: dias, maxDia: maxDia, dobles: dobles, triples: triples, pdoble: pdoble, ptriple: ptriple, pago: pdoble + ptriple, avisos: avisos };
+}
+/* CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  function money(x) { return fmt.format(Math.round(x * 100) / 100); }
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var h = []; for (var i = 0; i < 7; i++) h.push($('d' + i).value === '' ? NaN : $('d' + i).value);
+    var r = calcHorasExtra({ salario: $('salario').value, jornada: $('jornada').value, tarifaHora: $('hora').value, horas: h });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    $('r-hora').textContent = money(r.tarifa);
+    $('r-total').textContent = r.total;
+    $('r-dobles').textContent = r.dobles;
+    $('r-triples').textContent = r.triples;
+    $('r-pdoble').textContent = money(r.pdoble);
+    $('r-ptriple').textContent = money(r.ptriple);
+    $('r-pago').textContent = money(r.pago);
+    $('avisos').textContent = r.avisos.join(' ');
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
