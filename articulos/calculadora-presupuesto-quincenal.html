@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora gratis de presupuesto por quincena: cuánto te sobra</title>
+<meta name="description" content="Calculadora gratis: escribe lo que cobras en la quincena y tus gastos fijos. Ve cuánto te sobra y qué parte se va en cada categoría. Sin enviar datos.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/calculadora-presupuesto-quincenal.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Calculadora gratis de presupuesto por quincena</h1>
+<p>Escribe lo que cobras en una quincena y tus gastos fijos de esa quincena. Todo se hace en tu navegador. No se envía ni se guarda ningún dato.</p>
+
+<form id="f" autocomplete="off">
+<label for="ingreso">Ingreso de la quincena (pesos)</label>
+<input id="ingreso" type="number" step="0.01" min="0" value="9000">
+<label for="c0">Renta o vivienda</label>
+<input id="c0" class="cost" data-name="Renta o vivienda" type="number" step="0.01" min="0" value="2500">
+<label for="c1">Servicios (luz, agua, internet, teléfono)</label>
+<input id="c1" class="cost" data-name="Servicios" type="number" step="0.01" min="0" value="700">
+<label for="c2">Comida</label>
+<input id="c2" class="cost" data-name="Comida" type="number" step="0.01" min="0" value="2200">
+<label for="c3">Transporte</label>
+<input id="c3" class="cost" data-name="Transporte" type="number" step="0.01" min="0" value="800">
+<label for="c4">Deudas y pagos</label>
+<input id="c4" class="cost" data-name="Deudas y pagos" type="number" step="0.01" min="0" value="1000">
+<label for="c5">Otros</label>
+<input id="c5" class="cost" data-name="Otros" type="number" step="0.01" min="0" value="500">
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado)</h2>
+<table id="rows"></table>
+<table>
+<tr><td>Total de gastos fijos</td><td id="r-gastos"></td></tr>
+<tr class="total"><td>Te sobra en la quincena</td><td id="r-sobra"></td></tr>
+</table>
+<p id="aviso"></p>
+</div>
+
+<h2>Qué hace y qué no</h2>
+<p class="note">Resta tus gastos fijos de tu ingreso y muestra qué por ciento del ingreso se va en cada categoría. Es solo una cuenta. No es asesoría financiera, no da consejos y no promete ahorros. Los datos de ejemplo son inventados.</p>
+
+<h2>Siguiente paso</h2>
+<p>La hoja completa agrega los meses, las metas de ahorro y más categorías: <a href="https://tlonai.gumroad.com/l/presupuesto-por-quincena">Presupuesto por Quincena</a>. Antes puedes probar la <a href="../">muestra gratis</a>. Somos un estudio pequeño y hacemos estas hojas con ayuda de IA. Esta calculadora gratis seguirá disponible. Lee también la <a href="presupuesto-quincena.html">guía para repartir tus gastos</a>.</p>
+
+<script>
+/* CALC-START */
+function calcQuincena(inp) {
+  var ing = Number(inp.ingreso);
+  if (!(ing >= 0)) return { error: 'El ingreso debe ser un número de cero o más.' };
+  var items = [], total = 0;
+  for (var i = 0; i < inp.costos.length; i++) {
+    var c = inp.costos[i], v = Number(c.monto === '' || c.monto == null ? 0 : c.monto);
+    if (!(v >= 0)) return { error: 'Revisa los gastos: no pueden ser negativos.' };
+    items.push({ nombre: c.nombre, monto: v }); total += v;
+  }
+  for (var j = 0; j < items.length; j++) items[j].porIngreso = ing > 0 ? items[j].monto / ing * 100 : 0;
+  return { items: items, gastos: total, sobra: ing - total, falta: total > ing, porGastos: ing > 0 ? total / ing * 100 : 0 };
+}
+/* CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  function money(x) { return fmt.format(Math.round(x * 100) / 100); }
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var costos = [].map.call(document.querySelectorAll('.cost'), function (el) { return { nombre: el.getAttribute('data-name'), monto: el.value }; });
+    var r = calcQuincena({ ingreso: $('ingreso').value, costos: costos });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    var t = $('rows'); t.innerHTML = '';
+    r.items.forEach(function (it) {
+      var tr = t.insertRow(); tr.insertCell().textContent = it.nombre + ' (' + (Math.round(it.porIngreso * 10) / 10) + ' % del ingreso)'; tr.insertCell().textContent = money(it.monto);
+    });
+    $('r-gastos').textContent = money(r.gastos);
+    $('r-sobra').textContent = money(r.sobra);
+    $('aviso').textContent = r.falta ? 'Tus gastos fijos son más que tu ingreso en esta quincena.' : '';
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
