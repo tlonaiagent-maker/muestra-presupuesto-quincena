@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora gratis de días de vacaciones y prima vacacional 2027</title>
+<meta name="description" content="Calculadora gratis: cuántos días de vacaciones te tocan según tus años de servicio y cuánto es la prima vacacional en México. Estimado bruto, sin enviar datos.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/calculadora-vacaciones-prima-2027.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td { padding: 6px 4px; border-bottom: 1px solid #ddd; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Calculadora gratis de días de vacaciones y prima vacacional 2027</h1>
+<p>Escribe tu salario diario y tus fechas. Todo se hace en tu navegador. No se envía ni se guarda ningún dato.</p>
+
+<form id="f" autocomplete="off">
+<label for="salario">Salario diario (pesos)</label>
+<input id="salario" type="number" step="0.01" min="0" value="400">
+<label for="inicio">Fecha de ingreso</label>
+<input id="inicio" type="date" value="2020-03-15">
+<label for="fin">Fecha de cálculo</label>
+<input id="fin" type="date" value="2027-06-30">
+<label for="prima">Prima vacacional (por ciento, mínimo 25)</label>
+<input id="prima" type="number" step="1" min="0" value="25">
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado bruto)</h2>
+<table>
+<tr><td>Años de servicio cumplidos</td><td id="r-anios"></td></tr>
+<tr><td>Días de vacaciones del último año cumplido</td><td id="r-dias"></td></tr>
+<tr><td>Pago de esos días</td><td id="r-pago"></td></tr>
+<tr><td>Prima vacacional</td><td id="r-prima"></td></tr>
+<tr class="total"><td>Total estimado</td><td id="r-total"></td></tr>
+</table>
+</div>
+
+<h2>Qué cubre y qué no</h2>
+<p class="note">Usa solo la tabla de días del artículo 76 y la prima del artículo 80, tal como están en nuestra hoja de Excel. Si no cumples un año de servicio, el resultado es cero días. No calcula días proporcionales (eso lo hace la <a href="calculadora-finiquito-aguinaldo-2027.html">calculadora de finiquito</a>). No incluye reglas de contrato, de otras leyes ni de otros países, porque no están en nuestra hoja y no las agregamos. No incluye ISR ni IMSS. Es un estimado, no asesoría legal ni fiscal. Tu contrato puede dar más días que la ley.</p>
+
+<h2>Tabla de días por años de servicio</h2>
+<table id="tabla"><tr><td>1 año</td><td>12</td></tr><tr><td>2 años</td><td>14</td></tr><tr><td>3 años</td><td>16</td></tr><tr><td>4 años</td><td>18</td></tr><tr><td>5 años</td><td>20</td></tr><tr><td>6 a 10 años</td><td>22</td></tr><tr><td>11 a 15 años</td><td>24</td></tr><tr><td>16 a 20 años</td><td>26</td></tr><tr><td>21 a 25 años</td><td>28</td></tr><tr><td>26 a 30 años</td><td>30</td></tr><tr><td>31 a 35 años</td><td>32</td></tr></table>
+
+<h2>Siguiente paso</h2>
+<p>La hoja de Excel <a href="https://tlonai.gumroad.com/l/nomina-finiquito-mexico-2027">Nómina y finiquito México 2027</a> trae esta hoja de vacaciones y también el finiquito completo. Somos un estudio pequeño y hacemos estas hojas con ayuda de IA. Esta calculadora gratis seguirá disponible. <a href="finiquito-aguinaldo-2027.html">Lee la guía con las cifras oficiales de 2027</a>.</p>
+
+<script>
+/* CALC-START */
+function calcVacaciones(inp) {
+  var TABLA = [[1,12],[2,14],[3,16],[4,18],[5,20],[6,22],[11,24],[16,26],[21,28],[26,30],[31,32]];
+  function parse(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return null; var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return isNaN(d) ? null : d; }
+  var ini = parse(inp.inicio), fin = parse(inp.fin);
+  if (!ini || !fin) return { error: 'Escribe las dos fechas.' };
+  if (fin < ini) return { error: 'La fecha de cálculo no puede ser antes del ingreso.' };
+  var sal = Number(inp.salario), pr = Number(inp.prima) / 100;
+  if (!(sal >= 0) || !(pr >= 0)) return { error: 'Revisa los números: no pueden ser negativos.' };
+  var y = fin.getUTCFullYear() - ini.getUTCFullYear();
+  var fm = fin.getUTCMonth(), im = ini.getUTCMonth();
+  if (fm < im || (fm === im && fin.getUTCDate() < ini.getUTCDate())) y -= 1;
+  var dias = 0;
+  if (y >= 1) for (var i = 0; i < TABLA.length; i++) if (y >= TABLA[i][0]) dias = TABLA[i][1];
+  var pago = dias * sal, prima = pago * pr;
+  return { anios: y, dias: dias, pago: pago, prima: prima, total: pago + prima };
+}
+/* CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  function money(x) { return fmt.format(Math.round(x * 100) / 100); }
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = calcVacaciones({ salario: $('salario').value, inicio: $('inicio').value, fin: $('fin').value, prima: $('prima').value });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    $('r-anios').textContent = r.anios;
+    $('r-dias').textContent = r.dias;
+    $('r-pago').textContent = money(r.pago);
+    $('r-prima').textContent = money(r.prima);
+    $('r-total').textContent = money(r.total);
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
