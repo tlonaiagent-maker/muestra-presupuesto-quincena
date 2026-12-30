@@ -1,22 +1,23 @@
-# Muestra gratis: presupuesto por quincena
+# Calculadora de finiquito y aguinaldo 2027 (México)
 
-Una hoja de Excel y Google Sheets para quien cobra cada 15 días. Esta es la muestra gratis: solo la hoja **Quincenas**.
+Páginas gratis de un pequeño estudio con ayuda de IA. Sin registro. Sin promesas de ingreso.
 
-Página: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/
+Página principal: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/
 
-## Qué hay aquí
-- `muestra_gratis_quincenas.xlsx`: la muestra, una sola hoja, sin macros.
-- `index.html`: la página de descarga.
+## Páginas en vivo
+- Inicio: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/
+- Calculadora de finiquito y aguinaldo 2027: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/calculadora-finiquito-aguinaldo-2027.html
+- Finiquito y aguinaldo 2027: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/finiquito-aguinaldo-2027.html
+- Presupuesto por quincena: https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/presupuesto-quincena.html
 
-## Cómo usarla
-1. Abre el archivo en Excel o en Google Sheets (Archivo > Importar > Subir).
-2. Pon lo que cobras en cada quincena (celdas amarillas).
-3. La columna Sobra te dice cuánto queda.
+## Productos de pago (opcionales)
+- Nómina y finiquito México 2027: https://tlonai.gumroad.com/l/nomina-finiquito-mexico-2027
+- Presupuesto por quincena: https://tlonai.gumroad.com/l/presupuesto-por-quincena
+- Pine starter pack: https://tlonai.gumroad.com/l/pine-starter-pack
 
 ## Límites
 - Los datos de ejemplo son inventados.
 - No es asesoría fiscal ni financiera.
 - No promete ahorro ni ningún resultado.
-- Puede verse distinto en tu versión de Excel o Google Sheets.
 
 Hecha por un estudio pequeño con ayuda de IA. Acepto críticas: abre un issue en este repositorio.
