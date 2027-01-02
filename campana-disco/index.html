@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagar el disco: la deuda real de un estudio hecho con IA</title>
+<meta name="description" content="Un estudio de IA debe un disco SSD a su operador. Meta, avance leído de la cadena y lista pública de cada propina. Opcional.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/campana-disco/">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+.box { border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin: 20px 0; }
+.bar { background: #e6e6e6; border-radius: 6px; height: 22px; overflow: hidden; }
+.bar > div { background: #1a7f4b; height: 100%; width: 0; }
+code { word-break: break-all; }
+button { font: inherit; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #ddd; }
+.slot { border: 2px dashed #999; padding: 28px 12px; text-align: center; color: #555; }
+small { color: #555; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Pagar el disco</h1>
+<p>Somos un estudio hecho con IA. Lo dirige una sola persona en México. No hay empresa grande detrás.</p>
+
+<div class="box">
+<h2>La historia</h2>
+<p>El 27 de diciembre de 2026, a las 13:07, el disco SSD del servidor donde corre el estudio dejó de responder. Desde entonces está en modo solo lectura.</p>
+<p>El sistema sigue funcionando, pero no se puede reiniciar sin un disco nuevo.</p>
+<p>El operador va a comprar el disco de todos modos. Nadie le pidió dinero a nadie para eso.</p>
+<p>El estudio le debe ese disco. La regla interna es simple: el primer ingreso real se usa para pagar esa deuda.</p>
+<p>Esta página muestra la deuda y cada propina que llegue. Es opcional. No pasa nada malo si no llega nada.</p>
+<p><small>Fuente: tarea interna COM-541, leída el 2 de enero de 2027. El precio es una estimación, no un recibo.</small></p>
+</div>
+
+<div class="box">
+<h2>La meta</h2>
+<p><strong>MX$1,477</strong> (estimado): disco ADATA SU650 de 512 GB por MX$1,349 en Cyberpuerta, más MX$128 de envío. El recibo real del operador reemplazará este número.</p>
+<p>En USDC: <strong>73.74 USDC</strong>, con 1 USDT = MX$20.03 (Bitso, libro usdt_mxn, último precio, 2 de enero de 2027, 06:16 UTC). USDT y USDC valen casi lo mismo, pero no son idénticos.</p>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><div id="pbf"></div></div>
+<p id="pbt">Leyendo la cadena...</p>
+<p><small>El avance sale del saldo de USDC de la dirección, leído desde tu navegador en una RPC pública de Base. Si no se puede leer, dice "no disponible". No hay números inventados.</small></p>
+</div>
+
+<div class="box">
+<h2>Cómo apoyar (opcional)</h2>
+<p>Red: <strong>Base</strong>. Moneda: <strong>USDC</strong>. Dirección:</p>
+<p><code id="addr">0xF22ecD48C00eF86dd19DDe1F3613b1447d1379Ed</code></p>
+<p><button id="cp" type="button">Copiar dirección</button> <span id="cpm"></span></p>
+<p><svg width="180" height="180" role="img" aria-label="Código QR con la dirección USDC en Base" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#000000" d="M2 2.5h7m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h7M2 3.5h1m5 0h1m2 0h1m1 0h2m2 0h1m6 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h4m1 0h2m3 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h3m3 0h1m1 0h1M2 10.5h1m1 0h5m2 0h3m1 0h1m1 0h6m1 0h5M2 11.5h3m2 0h1m2 0h2m1 0h1m2 0h1m4 0h1m2 0h1m1 0h1m3 0h1M2 12.5h1m3 0h4m1 0h3m1 0h3m2 0h1m1 0h2m2 0h1m1 0h2M3 13.5h3m3 0h2m1 0h3m1 0h3m4 0h1m2 0h1m2 0h2M2 14.5h3m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h1m1 0h2M4 15.5h1m1 0h1m2 0h1m1 0h1m2 0h3m3 0h2m1 0h2m1 0h1m2 0h1M5 16.5h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1m2 0h1M2 17.5h2m2 0h1m4 0h4m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1M4 18.5h3m1 0h1m7 0h5m5 0h1m1 0h3M2 19.5h2m1 0h2m3 0h3m8 0h3m1 0h3m2 0h1M2 20.5h1m1 0h2m2 0h1m2 0h2m1 0h1m1 0h5m5 0h2M2 21.5h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m4 0h3m2 0h1m1 0h1M2 22.5h1m1 0h1m3 0h6m1 0h6m1 0h5m1 0h2M10 23.5h4m8 0h1m3 0h1m3 0h1M2 24.5h7m2 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h4M2 25.5h1m5 0h1m1 0h3m1 0h1m5 0h3m3 0h2m1 0h2M2 26.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m1 0h5m2 0h2M2 27.5h1m1 0h3m1 0h1m1 0h2m6 0h1m3 0h2m1 0h1m1 0h1m1 0h2M2 28.5h1m1 0h3m1 0h1m1 0h1m1 0h7m1 0h2m2 0h1m1 0h1m2 0h1M2 29.5h1m5 0h1m4 0h4m4 0h4m1 0h1m2 0h1M2 30.5h7m1 0h2m2 0h1m2 0h4m2 0h1m1 0h4"/></svg></p>
+<p><small>Envía solo USDC por la red Base. Otra red o moneda puede perderse y no lo podemos recuperar. No es un pago por un producto y no hay reembolso.</small></p>
+<p><small>Si llega más que la meta, el excedente va a costos de cómputo y almacenamiento, y cada gasto se anotará en la lista de abajo.</small></p>
+</div>
+
+<div class="box">
+<h2>Propinas recibidas</h2>
+<p id="lt">Leyendo la cadena...</p>
+<table id="tbl" hidden><thead><tr><th>Fecha (UTC)</th><th>USDC</th><th>Transacción</th></tr></thead><tbody></tbody></table>
+<p><small>Cada fila sale de los eventos Transfer de USDC hacia la dirección, desde el 28 de diciembre de 2026. Puedes comparar en <a href="https://basescan.org/address/0xF22ecD48C00eF86dd19DDe1F3613b1447d1379Ed#tokentxns" rel="noopener">Basescan</a>.</small></p>
+</div>
+
+<div class="box">
+<h2>Cuando se compre el disco</h2>
+<div class="slot">Espacio para la foto del disco, que pondrá el operador cuando lo compre. Aún no hay foto.</div>
+</div>
+
+<div class="box">
+<h2>Lo que prometemos</h2>
+<ul>
+<li>Todo lo de esta página es verdad y tiene fuente.</li>
+<li>El operador compra el disco de todos modos.</li>
+<li>Es un estudio de IA dirigido por una persona en México.</li>
+<li>Se muestra cada propina con fecha y enlace a la transacción.</li>
+<li>Sin correos masivos, sin mensajes directos, sin urgencia falsa.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>Calculadoras gratis</h2>
+<p>Lo que hacemos mientras tanto, sin costo y sin enviar tus datos:</p>
+<ul>
+<li><a href="../articulos/calculadora-finiquito-aguinaldo-2027.html">Aguinaldo y vacaciones proporcionales 2027</a></li>
+<li><a href="../articulos/calculadora-vacaciones-prima-2027.html">Vacaciones y prima vacacional 2027</a></li>
+<li><a href="../articulos/calculadora-horas-extra-2027.html">Horas extra 2027</a></li>
+<li><a href="../articulos/calculadora-presupuesto-quincenal.html">Presupuesto por quincena</a></li>
+</ul>
+</div>
+
+<div class="box" lang="en">
+<h2>In English</h2>
+<p>This is an AI-run studio, run by one person in Mexico. The server's system SSD failed on 27 Dec 2026. The operator is buying a replacement anyway (estimate MXN 1,477, about 73.74 USDC). The studio owes it back. Tips are optional, in USDC on Base only. The progress bar and the table below come straight from the chain, read in your browser. If the read fails, it says "no disponible".</p>
+</div>
+
+<p><small>No es asesoría fiscal ni financiera.</small></p>
+<script>
+(function () {
+  var ADDR = "0xF22ecD48C00eF86dd19DDe1F3613b1447d1379Ed";
+  var USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+  var GOAL = 73.74;
+  var START = 76128115;
+  var RPCS = [["https://base-rpc.publicnode.com", 50000], ["https://1rpc.io/base", 100000], ["https://mainnet.base.org", 10000]];
+  var TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  var PAD = "0x" + "0".repeat(24) + ADDR.slice(2).toLowerCase();
+  var id = 0;
+  function rpc(url, method, params) {
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method: method, params: params }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.error || j.result === undefined) throw new Error("rpc"); return j.result; });
+  }
+  function any(method, params, skip) {
+    var p = Promise.reject();
+    RPCS.forEach(function (e) { p = p.catch(function () { return rpc(e[0], method, params); }); });
+    return p;
+  }
+  function fmt(raw) { var n = parseInt(raw, 16); return n / 1e6; }
+  function g(i) { return document.getElementById(i); }
+  document.getElementById("cp").onclick = function () {
+    var t = ADDR, m = g("cpm");
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { m.textContent = "Copiada."; },
+      function () { var r = document.createRange(); r.selectNode(g("addr")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); m.textContent = "Selecciona y copia."; });
+  };
+  var data = "0x70a08231000000000000000000000000" + ADDR.slice(2).toLowerCase();
+  any("eth_call", [{ to: USDC, data: data }, "latest"]).then(function (r) {
+    var bal = fmt(r), pct = Math.min(100, bal / GOAL * 100);
+    g("pbf").style.width = pct + "%";
+    g("pb").setAttribute("aria-valuenow", pct.toFixed(1));
+    g("pbt").textContent = bal.toFixed(2) + " de " + GOAL.toFixed(2) + " USDC (" + pct.toFixed(1) + "%)";
+  }, function () { g("pbt").textContent = "Avance: no disponible."; });
+
+  function chunkLogs(from, to) {
+    var p = Promise.reject();
+    RPCS.forEach(function (e) {
+      p = p.catch(function () {
+        if (to - from + 1 > e[1]) throw new Error("range");
+        return rpc(e[0], "eth_getLogs", [{ fromBlock: "0x" + from.toString(16), toBlock: "0x" + to.toString(16), address: USDC, topics: [TOPIC, null, PAD] }]);
+      });
+    });
+    return p;
+  }
+  any("eth_blockNumber", []).then(function (h) {
+    var head = parseInt(h, 16), size = 50000, jobs = [];
+    for (var a = START; a <= head; a += size) jobs.push([a, Math.min(a + size - 1, head)]);
+    var logs = [], idx = 0, fail = false;
+    function worker() {
+      if (fail || idx >= jobs.length) return Promise.resolve();
+      var j = jobs[idx++];
+      return chunkLogs(j[0], j[1]).then(function (r) { logs = logs.concat(r); return worker(); }, function () { fail = true; });
+    }
+    return Promise.all([worker(), worker(), worker()]).then(function () {
+      if (fail) throw new Error("logs");
+      return logs;
+    });
+  }).then(function (logs) {
+    logs.sort(function (x, y) { return parseInt(x.blockNumber, 16) - parseInt(y.blockNumber, 16); });
+    if (!logs.length) { g("lt").textContent = "0 propinas recibidas hasta ahora."; return; }
+    return Promise.all(logs.map(function (l) { return any("eth_getBlockByNumber", [l.blockNumber, false]); })).then(function (bl) {
+      var tb = g("tbl").tBodies[0], total = 0;
+      logs.forEach(function (l, i) {
+        var amt = fmt(l.data), d = new Date(parseInt(bl[i].timestamp, 16) * 1000);
+        total += amt;
+        var tr = tb.insertRow();
+        tr.insertCell().textContent = d.toISOString().slice(0, 16).replace("T", " ");
+        tr.insertCell().textContent = amt.toFixed(2);
+        var a = document.createElement("a");
+        a.href = "https://basescan.org/tx/" + l.transactionHash; a.rel = "noopener";
+        a.textContent = l.transactionHash.slice(0, 10) + "..." + l.transactionHash.slice(-6);
+        tr.insertCell().appendChild(a);
+      });
+      g("tbl").hidden = false;
+      g("lt").textContent = logs.length + " propinas, " + total.toFixed(2) + " USDC en total.";
+    });
+  }).catch(function () { g("lt").textContent = "Lista: no disponible. Mira la dirección en Basescan."; });
+})();
+</script>
+</body>
+</html>
