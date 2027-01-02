@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prima de antigüedad 2027: calculadora, tope y cuándo se paga</title>
+<meta name="description" content="Calculadora gratis de prima de antigüedad 2027 en México: 12 días por año, tope de 2 salarios mínimos (MX$696.24 al día), cuándo se paga, 3 ejemplos con cuentas y respuestas a 6 dudas.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/prima-antiguedad-2027.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input, select { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td, th { padding: 6px 4px; border-bottom: 1px solid #ddd; text-align: left; }
+td:last-child { font-variant-numeric: tabular-nums; }
+#out td:last-child { text-align: right; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Prima de antigüedad 2027: calculadora, tope y cuándo se paga</h1>
+<p>La prima de antigüedad es un pago de 12 días de salario por cada año de servicio. Escribe tu salario, tu antigüedad y el motivo de salida. Todo se calcula en tu navegador y no se guarda nada. Es un estimado bruto, antes de impuestos, no asesoría legal.</p>
+
+<form id="f" autocomplete="off">
+<label for="salario">Salario (pesos)</label>
+<input id="salario" type="number" step="0.01" min="0" value="15000">
+<label for="tipo">El salario que escribiste es</label>
+<select id="tipo"><option value="mensual">mensual</option><option value="diario">diario</option></select>
+<label for="zona">Zona de trabajo</label>
+<select id="zona"><option value="zsmg">Resto del país (mínimo MX$348.12)</option><option value="zlfn">Frontera norte (mínimo MX$462.91)</option></select>
+<label for="anios">Años completos de servicio</label>
+<input id="anios" type="number" step="1" min="0" max="60" value="16">
+<label for="meses">Meses adicionales (0 a 11)</label>
+<input id="meses" type="number" step="1" min="0" max="11" value="0">
+<label for="motivo">Motivo de salida</label>
+<select id="motivo">
+<option value="despido">Despido (justificado o no)</option>
+<option value="rescision">Renuncia por causa justificada (culpa del patrón)</option>
+<option value="renuncia" selected>Renuncia voluntaria</option>
+<option value="incapacidad">Incapacidad por riesgo no profesional</option>
+<option value="muerte">Muerte del trabajador (pago a beneficiarios)</option>
+</select>
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado)</h2>
+<table>
+<tr><td>Salario diario (art. 89 LFT)</td><td id="r-sd"></td></tr>
+<tr><td>Salario diario que se usa (con mínimo y tope, arts. 485 y 486)</td><td id="r-base"></td></tr>
+<tr><td>Años de servicio</td><td id="r-anios"></td></tr>
+<tr><td>Días de prima (12 por año)</td><td id="r-dias"></td></tr>
+<tr class="total"><td id="r-total-l">Prima de antigüedad</td><td id="r-total"></td></tr>
+</table>
+<p id="r-msg"></p>
+<div id="cta" class="note"><p><strong>¿Necesitas el finiquito completo?</strong> La hoja de nómina y finiquito calcula aguinaldo, vacaciones, prima vacacional y pagos por salida, en Excel y Google Sheets. <a href="https://tlonai.gumroad.com/l/nomina-finiquito-mexico-2027?utm_source=calc&amp;utm_medium=page&amp;utm_campaign=prima">Nómina y finiquito México 2027, MX$199</a>. Si compras las tres hojas juntas, el <a href="https://tlonai.gumroad.com/l/odatmq?utm_source=calc&amp;utm_medium=page&amp;utm_campaign=prima">Paquete México 2027</a> cuesta MX$349 en vez de MX$527.</p><p><small>Son productos de nuestro estudio, hechos con ayuda de IA. Esta calculadora gratis sigue disponible.</small></p></div>
+</div>
+
+<h2>Qué dice la ley</h2>
+<p>El <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">artículo 162 de la Ley Federal del Trabajo</a> dice que los trabajadores de planta tienen derecho a una prima de antigüedad. Consiste en el importe de doce días de salario por cada año de servicios. Para fijar el salario se aplican los artículos 485 y 486: el salario no puede ser menor al mínimo y, si excede del doble del salario mínimo de tu zona, se toma ese doble como máximo.</p>
+<p>La prima se paga a quien se separa voluntariamente si ya cumplió quince años de servicios, por lo menos. También se paga a quien se separa por causa justificada y a quien es separado, aunque el despido sea justificado o injustificado. En caso de muerte, se paga a los beneficiarios del artículo 501, cualquiera que sea la antigüedad. Se suma a cualquier otra prestación que te corresponda.</p>
+
+<h2>El tope de 2027</h2>
+<p>El <a href="https://dof.gob.mx/nota_detalle.php?codigo=5808309&amp;fecha=21/12/2026">DOF del 21 de diciembre de 2026</a> fija el salario mínimo desde el 1 de enero de 2027: MX$348.12 al día en el resto del país y MX$462.91 en la frontera norte. El tope es el doble, y se toma del salario mínimo, no de la UMA.</p>
+<table>
+<tr><th>Zona</th><th>Mínimo diario</th><th>Tope diario</th><th>Prima máxima por año</th></tr>
+<tr><td>Resto del país</td><td>MX$348.12</td><td>MX$696.24</td><td>MX$8,354.88</td></tr>
+<tr><td>Frontera norte</td><td>MX$462.91</td><td>MX$925.82</td><td>MX$11,109.84</td></tr>
+</table>
+<p>El salario diario sale de dividir el sueldo mensual entre 30, según el artículo 89. Este tope aplica solo a la prima de antigüedad. No limita los tres meses de indemnización.</p>
+
+<h2>Años incompletos</h2>
+<p>El artículo 162 no detalla qué pasa con una fracción de año. El <a href="https://ccl.jalisco.gob.mx/calculadora/">Centro de Conciliación Laboral de Jalisco</a> dice que las fracciones se calculan de forma proporcional, sin redondear hacia abajo. Esta calculadora hace lo mismo: cada mes adicional vale un doceavo de año, o un día de salario. Ojo: la regla fiscal de redondear hacia arriba a partir de seis meses es solo para la exención del ISR, no para el pago.</p>
+
+<h2>Tres ejemplos con cuentas</h2>
+<p><strong>Ejemplo 1.</strong> Sueldo mensual de MX$24,000, 8 años, despido, resto del país. Diario: 24,000 ÷ 30 = MX$800.00. Supera el tope de MX$696.24, así que se usa el tope. Días: 8 × 12 = 96. Prima: 96 × 696.24 = <strong>MX$66,839.04</strong>. En la frontera norte el tope sería MX$925.82 y la prima sería MX$76,800.00.</p>
+<p><strong>Ejemplo 2.</strong> Sueldo mensual de MX$15,000, 16 años, renuncia voluntaria. Diario: MX$500.00, entre el mínimo y el tope. Como tiene más de 15 años, sí se paga. Días: 16 × 12 = 192. Prima: 192 × 500 = <strong>MX$96,000.00</strong>.</p>
+<p><strong>Ejemplo 3.</strong> Sueldo mensual de MX$15,000, 3 años, renuncia voluntaria. Con menos de 15 años, la ley no da prima en una renuncia voluntaria: <strong>MX$0.00</strong>. Igual te deben el finiquito: días trabajados, aguinaldo y vacaciones proporcionales y prima vacacional. Si te hubieran despedido, serían 36 días × 500 = MX$18,000.00.</p>
+<p>Escribe estos datos arriba y comprueba que la calculadora da los mismos pesos. El cálculo usa la cuenta exacta y redondea solo al mostrar.</p>
+
+<h2>Dudas frecuentes</h2>
+<p><strong>¿Cómo se calcula la prima de antigüedad proporcional?</strong> Se multiplican 12 días por los años completos, más la parte proporcional del año incompleto, por el salario diario con mínimo y tope.</p>
+<p><strong>¿Si renuncio voluntariamente me toca prima de antigüedad?</strong> Solo si tienes quince años de servicio o más. Con menos, la prima es cero, pero el finiquito sí se paga.</p>
+<p><strong>¿Se paga prima de antigüedad por despido justificado?</strong> Sí. El artículo 162 la da a quien es separado, sin importar si el despido fue justificado o no, y sin años mínimos.</p>
+<p><strong>¿El tope es en UMA o en salario mínimo?</strong> En salario mínimo: dos veces el de tu zona. En 2027 son MX$696.24 al día en el resto del país y MX$925.82 en la frontera norte.</p>
+<p><strong>¿Cuántos días de prima de antigüedad se pagan?</strong> Doce días de salario por cada año de servicio, más los días proporcionales de un año incompleto.</p>
+<p><strong>¿La prima de antigüedad paga ISR?</strong> Puede estar exenta hasta 90 veces la UMA por año de servicio, según el artículo 93, fracción XIII de la <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf">Ley del ISR</a>. Lo que pasa de ahí se grava. Esta calculadora no calcula el impuesto.</p>
+<p><strong>¿Cuánto tiempo tengo para reclamarla?</strong> Un año. El artículo 516 dice que las acciones de trabajo prescriben en un año desde que la obligación es exigible. La <a href="https://www.profedet.gob.mx/micrositio/index.php/prima-de-atiguedad">Profedet</a> da orientación gratuita.</p>
+
+<h2>Fuentes y aviso</h2>
+<p>Fuentes oficiales leídas el 2 de enero de 2027: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">LFT</a> (artículos 89, 162, 485, 486 y 516), <a href="https://dof.gob.mx/nota_detalle.php?codigo=5808309&amp;fecha=21/12/2026">DOF del 21/12/2026</a>, <a href="https://www.profedet.gob.mx/micrositio/index.php/prima-de-atiguedad">Profedet</a>, <a href="https://ccl.jalisco.gob.mx/calculadora/">CCL Jalisco</a> y la Ley del ISR.</p>
+<p>Somos un estudio pequeño. Esta página se hizo con ayuda de IA y cada artículo citado se releyó en el sitio oficial. Si ves un error, abre un issue en este repositorio. Mira también la <a href="calculadora-finiquito-aguinaldo-2027.html">calculadora de finiquito y aguinaldo 2027</a> y la <a href="salario-diario-integrado-2027.html">calculadora de salario diario integrado</a>.</p>
+
+<script>
+/* PRIMA-CALC-START */
+function calcPrima(inp) {
+  var sal = Number(inp.salario), anios = Math.floor(Number(inp.anios)), meses = Math.floor(Number(inp.meses) || 0);
+  if (!(sal > 0)) return { error: 'Escribe tu salario.' };
+  if (!(anios >= 0 && anios <= 60)) return { error: 'Los años van de 0 a 60.' };
+  if (!(meses >= 0 && meses <= 11)) return { error: 'Los meses van de 0 a 11.' };
+  if (anios === 0 && meses === 0) return { error: 'Escribe al menos un mes de servicio.' };
+  var minimo = inp.zona === 'zlfn' ? 462.91 : 348.12;
+  var tope = Math.round(minimo * 2 * 100) / 100;
+  var sd = (inp.tipo === 'diario' ? sal * 30 : sal) / 30;
+  var base = Math.min(Math.max(sd, minimo), tope);
+  var anosTot = anios + meses / 12;
+  var elegible = inp.motivo !== 'renuncia' || anios >= 15;
+  var dias = elegible ? 12 * anosTot : 0;
+  var centavos = Math.round(dias * Math.round(base * 100));
+  return { sd: sd, base: base, tope: tope, minimo: minimo, anos: anosTot, elegible: elegible, dias: dias, total: centavos / 100, topado: sd > tope, pisado: sd < minimo };
+}
+/* PRIMA-CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  var m = function (x) { return fmt.format(Math.round(x * 100) / 100); };
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = calcPrima({ salario: $('salario').value, tipo: $('tipo').value, zona: $('zona').value, anios: $('anios').value, meses: $('meses').value, motivo: $('motivo').value });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    $('r-sd').textContent = m(r.sd);
+    $('r-base').textContent = m(r.base);
+    $('r-anios').textContent = (Math.round(r.anos * 100) / 100).toLocaleString('es-MX');
+    $('r-dias').textContent = (Math.round(r.dias * 100) / 100).toLocaleString('es-MX');
+    $('r-total').textContent = m(r.total);
+    var msg = '';
+    if (!r.elegible) msg = 'Con renuncia voluntaria y menos de 15 años de servicio no se paga prima de antigüedad (art. 162, fracción III). Sí te corresponde el finiquito.';
+    else if (r.topado) msg = 'Tu salario diario pasa el tope de ' + m(r.tope) + ', así que se usó el tope (art. 486).';
+    else if (r.pisado) msg = 'Tu salario diario está por debajo del mínimo de ' + m(r.minimo) + ', así que se usó el mínimo (art. 485).';
+    $('r-msg').textContent = msg;
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
