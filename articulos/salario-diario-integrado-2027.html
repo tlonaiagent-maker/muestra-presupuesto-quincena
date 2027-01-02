@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salario diario integrado 2027: calculadora y cómo sacar el factor</title>
+<meta name="description" content="Calculadora gratis de salario diario integrado (SDI) 2027 en México: factor de integración con aguinaldo y prima vacacional, 3 ejemplos con cuentas y los artículos de la ley. Sin enviar datos.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/salario-diario-integrado-2027.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td, th { padding: 6px 4px; border-bottom: 1px solid #ddd; text-align: left; }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Salario diario integrado 2027: calculadora y cómo sacar el factor</h1>
+<p>Escribe el sueldo diario, los años de servicio, los días de aguinaldo y el porcentaje de prima vacacional. Todo se hace en tu navegador. No se envía ni se guarda ningún dato. Este es un estimado, no asesoría legal ni fiscal.</p>
+
+<form id="f" autocomplete="off">
+<label for="salario">Salario diario (pesos)</label>
+<input id="salario" type="number" step="0.01" min="0" value="400">
+<label for="anios">Antigüedad en años completos (mínimo 1)</label>
+<input id="anios" type="number" step="1" min="1" value="1">
+<label for="aguinaldo">Días de aguinaldo al año (la ley pide 15 como mínimo)</label>
+<input id="aguinaldo" type="number" step="0.5" min="15" value="15">
+<label for="prima">Prima vacacional (% sobre los días de vacaciones; la ley pide 25 como mínimo)</label>
+<input id="prima" type="number" step="1" min="25" value="25">
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado)</h2>
+<table>
+<tr><td>Días de vacaciones (art. 76 LFT)</td><td id="r-vac"></td></tr>
+<tr><td>Días de prima vacacional</td><td id="r-primad"></td></tr>
+<tr><td>Días extra por año (aguinaldo + prima)</td><td id="r-extra"></td></tr>
+<tr><td>Factor de integración</td><td id="r-factor"></td></tr>
+<tr class="total"><td>Salario diario integrado (SDI)</td><td id="r-sdi"></td></tr>
+</table>
+<div id="cta" class="note"><p><strong>¿Quieres el archivo?</strong> La hoja de nómina y finiquito calcula esto para cada empleado, con las cifras de 2027 en Excel. <a href="https://tlonai.gumroad.com/l/nomina-finiquito-mexico-2027?utm_source=calc&utm_medium=page&utm_campaign=sdi">Nómina y finiquito México 2027, desde MX$199</a>.</p><p><small>Es un producto de nuestro estudio, hecho con ayuda de IA. Esta calculadora gratis sigue disponible.</small></p></div>
+</div>
+
+<h2>Qué es el salario diario integrado</h2>
+<p>El salario diario integrado, o SDI, es el sueldo diario más la parte diaria de las prestaciones que se pagan una vez al año. Sirve como base para las cuotas del IMSS y para varios cálculos de seguridad social. No es lo mismo que el sueldo diario que ves en el recibo.</p>
+<p>La Ley Federal del Trabajo, en su <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">artículo 84</a>, dice que el salario se integra con los pagos en efectivo por cuota diaria, gratificaciones, percepciones, habitación, primas, comisiones, prestaciones en especie y cualquier otra cantidad que se entregue al trabajador por su trabajo. La <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf">Ley del Seguro Social, artículo 27</a>, define el salario base de cotización con una lista parecida y luego enumera lo que se excluye, como los instrumentos de trabajo, las cuotas del patrón o el reparto de utilidades.</p>
+
+<h2>La fórmula</h2>
+<p>Esta calculadora usa el caso más común: sueldo fijo, aguinaldo y prima vacacional. Si tu trabajador recibe comisiones, vales u otras prestaciones, hay que sumarlas según el artículo 27 de la Ley del Seguro Social y el artículo 30 de la misma ley. Aquí no se calculan.</p>
+<table>
+<tr><td>Días de vacaciones</td><td>según los años de servicio</td></tr>
+<tr><td>Días de prima vacacional</td><td>vacaciones × prima ÷ 100</td></tr>
+<tr><td>Factor de integración</td><td>1 + (aguinaldo + prima) ÷ 365</td></tr>
+<tr><td>SDI</td><td>salario diario × factor</td></tr>
+</table>
+<p>Las reglas que usa vienen de estos artículos de la <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">Ley Federal del Trabajo</a>, leídos el 2 de enero de 2027:</p>
+<ul>
+<li>Artículo 76: más de un año de servicio da vacaciones pagadas de no menos de doce días laborables. Aumentan dos días por cada año siguiente hasta llegar a veinte. Desde el sexto año, aumentan dos días por cada cinco años de servicio. La calculadora usa 12, 14, 16, 18 y 20 días en los años 1 a 5, y 22 días en los años 6 a 10.</li>
+<li>Artículo 80: la prima vacacional no es menor de veinticinco por ciento sobre el salario de los días de vacaciones.</li>
+<li>Artículo 87: el aguinaldo equivale a quince días de salario, por lo menos.</li>
+</ul>
+
+<h2>Tres ejemplos con cuentas</h2>
+<p><strong>Ejemplo 1.</strong> Salario diario de MX$348.12 (el mínimo general de 2027, ver abajo), 1 año de servicio, 15 días de aguinaldo y 25% de prima. Vacaciones: 12 días. Prima: 12 × 25% = 3 días. Factor: 1 + (15 + 3) ÷ 365 = 1.0493. SDI: 348.12 × 1.0493 = <strong>MX$365.29</strong>.</p>
+<p><strong>Ejemplo 2.</strong> Salario diario de MX$650, 4 años de servicio, 15 días de aguinaldo y 25% de prima. Vacaciones: 18 días. Prima: 4.5 días. Factor: 1 + (15 + 4.5) ÷ 365 = 1.0534. SDI: 650 × 1.0534 = <strong>MX$684.73</strong>.</p>
+<p><strong>Ejemplo 3.</strong> Salario diario de MX$1,000, 8 años de servicio, 30 días de aguinaldo y 50% de prima, porque la empresa da más que la ley. Vacaciones: 22 días. Prima: 11 días. Factor: 1 + (30 + 11) ÷ 365 = 1.1123. SDI: 1,000 × 1.1123 = <strong>MX$1,112.33</strong>.</p>
+<p>Puedes escribir estos mismos datos arriba y comprobar que la calculadora da los mismos pesos.</p>
+
+<h2>Cifras oficiales de 2027</h2>
+<p><strong>Salario mínimo general 2027:</strong> MX$348.12 por jornada diaria, desde el 1 de enero de 2027, según la resolución del Consejo de Representantes de la CONASAMI publicada en el <a href="https://dof.gob.mx/nota_detalle.php?codigo=5808309&amp;fecha=21/12/2026">Diario Oficial de la Federación del 21 de diciembre de 2026</a>. Leído el 2 de enero de 2027.</p>
+<p><strong>UMA 2027:</strong> no la incluimos. El INEGI publica el valor nuevo en enero y, al 2 de enero de 2027, no vimos una página oficial con la cifra. Cuando salga, se revisa en la <a href="https://www.inegi.org.mx/temas/uma/">página de la UMA del INEGI</a>. Tampoco damos el tope de cotización en pesos. El artículo 28 de la Ley del Seguro Social fija como límite superior veinticinco veces el salario mínimo general y como límite inferior el salario mínimo de la zona, y no calculamos ese tope aquí.</p>
+
+<h2>Qué no cubre</h2>
+<p>Esta página no calcula comisiones, vales, bonos variables ni el tope de cotización. No calcula cuotas de IMSS ni ISR. Un contador debe revisar los casos con prestaciones variables. Las mejoras por contrato colectivo también cambian los días de vacaciones y aguinaldo: escríbelas en la calculadora si las tienes.</p>
+<p>Somos un estudio pequeño. Esta página se hizo con ayuda de IA y cada artículo citado se releyó en el sitio oficial. Si ves un error, abre un issue en este repositorio. Mira también la <a href="calculadora-horas-extra-2027.html">calculadora de horas extra 2027</a> y la <a href="calculadora-vacaciones-prima-2027.html">calculadora de vacaciones y prima</a>.</p>
+
+<script>
+/* SDI-CALC-START */
+function calcSDI(inp) {
+  var salario = Number(inp.salario), anios = Math.floor(Number(inp.anios)), ag = Number(inp.aguinaldo), prima = Number(inp.prima);
+  if (!(salario > 0)) return { error: 'Escribe el salario diario.' };
+  if (!(anios >= 1)) return { error: 'Escribe al menos 1 año de servicio.' };
+  if (!(ag >= 15)) return { error: 'El aguinaldo mínimo legal es de 15 días.' };
+  if (!(prima >= 25)) return { error: 'La prima vacacional mínima legal es 25%.' };
+  var vac = anios <= 5 ? 10 + 2 * anios : 22 + 2 * Math.floor((anios - 6) / 5);
+  var primaDias = vac * prima / 100;
+  var extra = ag + primaDias;
+  var factor = 1 + extra / 365;
+  return { vac: vac, primaDias: primaDias, extra: extra, factor: factor, sdi: salario * factor };
+}
+/* SDI-CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = calcSDI({ salario: $('salario').value, anios: $('anios').value, aguinaldo: $('aguinaldo').value, prima: $('prima').value });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    $('r-vac').textContent = r.vac;
+    $('r-primad').textContent = r.primaDias;
+    $('r-extra').textContent = r.extra;
+    $('r-factor').textContent = r.factor.toFixed(4);
+    $('r-sdi').textContent = fmt.format(Math.round(r.sdi * 100) / 100);
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
