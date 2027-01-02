@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Días festivos trabajados 2027: cómo se pagan y calculadora</title>
+<meta name="description" content="Calculadora gratis de pago por día festivo trabajado en 2027 en México: los 8 días de descanso obligatorio, pago triple según la LFT, 3 ejemplos con cuentas y respuestas a 6 dudas.">
+<link rel="canonical" href="https://tlonaiagent-maker.github.io/muestra-presupuesto-quincena/articulos/dias-festivos-trabajados-2027.html">
+<style>
+body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; margin-top: 1.8em; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input, select { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; }
+button { font: inherit; margin-top: 16px; padding: 8px 18px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+td, th { padding: 6px 4px; border-bottom: 1px solid #ddd; text-align: left; }
+td:last-child { font-variant-numeric: tabular-nums; }
+#out td:last-child { text-align: right; }
+tr.total td { font-weight: 700; border-bottom: 2px solid #222; }
+#error { color: #a00; margin-top: 12px; }
+.note { background: #f4f4f4; padding: 10px 14px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<p><a href="../">Inicio</a></p>
+<h1>Días festivos trabajados 2027: cómo se pagan y calculadora</h1>
+<p>Si trabajas un día de descanso obligatorio, la ley te da un pago extra. Escribe tu salario, los festivos y las horas. Todo se calcula en tu navegador y no se guarda nada. Es un estimado bruto, antes de impuestos, no asesoría legal.</p>
+
+<form id="f" autocomplete="off">
+<label for="salario">Salario (pesos)</label>
+<input id="salario" type="number" step="0.01" min="0" value="12000">
+<label for="tipo">El salario que escribiste es</label>
+<select id="tipo"><option value="mensual">mensual</option><option value="diario">diario</option></select>
+<label for="dias">Días festivos trabajados</label>
+<input id="dias" type="number" step="1" min="1" max="8" value="1">
+<label for="domingo">De esos días, cuántos caen en domingo (en 2027 solo el 6 de junio)</label>
+<input id="domingo" type="number" step="1" min="0" max="1" value="0">
+<label for="jornada">Horas de tu jornada diaria</label>
+<input id="jornada" type="number" step="0.5" min="1" max="12" value="8">
+<label for="horas">Horas que trabajaste cada festivo (si trabajaste el día completo, deja igual a tu jornada)</label>
+<input id="horas" type="number" step="0.5" min="0.5" max="24" value="8">
+<button type="submit">Calcular</button>
+</form>
+<p id="error" role="alert"></p>
+
+<div id="out" hidden>
+<h2>Resultado (estimado)</h2>
+<table>
+<tr><td>Salario diario (art. 89 LFT)</td><td id="r-sd"></td></tr>
+<tr><td>Pago extra por festivo trabajado (2 veces, art. 75)</td><td id="r-extra1"></td></tr>
+<tr><td>Prima dominical (25%, art. 71)</td><td id="r-dom"></td></tr>
+<tr class="total"><td>Pago extra total que se suma a tu sueldo</td><td id="r-extra"></td></tr>
+<tr><td>Valor total de cada festivo trabajado (3 veces)</td><td id="r-triple"></td></tr>
+<tr><td id="r-base-l">Total bruto del mes</td><td id="r-mes"></td></tr>
+<tr><td>Total bruto de la quincena con el extra</td><td id="r-quin"></td></tr>
+</table>
+<div id="cta" class="note"><p><strong>¿Llevas varios empleados o varias semanas?</strong> La hoja de horas extra lleva el control semanal con el resumen por empleado, en Excel y Google Sheets. <a href="https://tlonai.gumroad.com/l/horas-extra-mexico-2027?utm_source=calc&amp;utm_medium=page&amp;utm_campaign=festivos">Horas extra México 2027, MX$179</a>. Si compras las tres hojas juntas, el <a href="https://tlonai.gumroad.com/l/odatmq?utm_source=calc&amp;utm_medium=page&amp;utm_campaign=festivos">Paquete México 2027</a> cuesta MX$349 en vez de MX$527.</p><p><small>Son productos de nuestro estudio, hechos con ayuda de IA. Esta calculadora gratis sigue disponible.</small></p></div>
+</div>
+
+<h2>Los 8 días de descanso obligatorio de 2027</h2>
+<p>El <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">artículo 74 de la Ley Federal del Trabajo</a> lista los días de descanso obligatorio. Para 2027 caen así:</p>
+<table>
+<tr><th>Fecha</th><th>Día</th><th>Regla del artículo 74</th></tr>
+<tr><td>1 de enero</td><td>viernes</td><td>fracción I</td></tr>
+<tr><td>1 de febrero</td><td>lunes</td><td>primer lunes de febrero (por el 5 de febrero)</td></tr>
+<tr><td>15 de marzo</td><td>lunes</td><td>tercer lunes de marzo (por el 21 de marzo)</td></tr>
+<tr><td>1 de mayo</td><td>sábado</td><td>fracción IV</td></tr>
+<tr><td>6 de junio</td><td>domingo</td><td>jornada electoral ordinaria (fracción IX)</td></tr>
+<tr><td>16 de septiembre</td><td>jueves</td><td>fracción V</td></tr>
+<tr><td>15 de noviembre</td><td>lunes</td><td>tercer lunes de noviembre (por el 20 de noviembre)</td></tr>
+<tr><td>25 de diciembre</td><td>sábado</td><td>fracción VIII</td></tr>
+</table>
+<p>El 1 de octubre no cuenta en 2027. La fracción VII lo marca solo cuando corresponde a la transmisión del Poder Ejecutivo Federal, cada seis años, y la última fue en 2024. El descanso de noviembre es el 15, no el 22: el 1 de noviembre de 2027 es lunes, así que el tercer lunes es el 15. El 6 de junio de 2027 hay elecciones federales ordinarias. El <a href="https://centralelectoral.ine.mx/2027/01/01/el-proximo-6-de-junio-se-elegiran-mas-de-20-mil-cargos-de-eleccion-popular-en-mexico/">comunicado del INE</a> confirma la fecha, y la <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf">Ley General de Instituciones y Procedimientos Electorales</a>, en su artículo 22, dice que ese día es no laborable en todo el país. Jueves y Viernes Santo, 10 de mayo, 12, 24 y 31 de diciembre no están en el artículo 74: se pagan normal, salvo que tu contrato dé más.</p>
+
+<h2>Cómo se paga un festivo trabajado</h2>
+<p>El artículo 75 dice que los trabajadores que presten servicio en un día del artículo 74 tienen derecho a que se les pague, independientemente del salario que les corresponda por el descanso obligatorio, un salario doble por el servicio prestado. En la práctica: 1 vez tu salario diario por el descanso, más 2 veces por trabajar. Son 3 veces en total, el llamado pago triple.</p>
+<p>Error común: si cobras por mes, el día ya está en tu sueldo. El recibo agrega solo 2 veces el salario diario, no 3. Si el festivo cae en domingo, como el 6 de junio, el artículo 71 da una prima de al menos 25% sobre el salario de un día ordinario. Eso suma 0.25 veces el salario diario al extra.</p>
+<p>Para sacar el salario diario, el artículo 89 dice que cuando el salario se fija por semana o por mes, se divide entre siete o entre treinta, según el caso. Aquí usamos el sueldo mensual entre 30.</p>
+
+<h2>Tres ejemplos con cuentas</h2>
+<p><strong>Ejemplo 1.</strong> Sueldo mensual de MX$8,000. Diario: 8,000 ÷ 30 = MX$266.67. Extra: 8,000 ÷ 30 × 2 = <strong>MX$533.33</strong>. Mes con 1 festivo trabajado: MX$8,533.33. Este sueldo queda por debajo del mínimo general de 2027 para jornada completa (MX$348.12 al día, MX$10,443.60 al mes), así que sirve solo como cuenta de ejemplo o para jornada parcial.</p>
+<p><strong>Ejemplo 2.</strong> Sueldo mensual de MX$12,000. Diario: MX$400.00. Extra: 400 × 2 = <strong>MX$800.00</strong>. El día vale MX$1,200.00 en total. Mes: MX$12,800.00. Quincena: 6,000 + 800 = MX$6,800.00. Si fuera el 6 de junio, suma MX$100.00 de prima dominical: extra de MX$900.00.</p>
+<p><strong>Ejemplo 3.</strong> Sueldo mensual de MX$20,000. Diario: 20,000 ÷ 30 = MX$666.67. Extra: 20,000 ÷ 30 × 2 = <strong>MX$1,333.33</strong>. El día vale MX$2,000.00. Mes: MX$21,333.33.</p>
+<p>Puedes escribir estos datos arriba y comprobar que la calculadora da los mismos pesos. El cálculo usa la división exacta y redondea solo al mostrar.</p>
+
+<h2>Dudas frecuentes</h2>
+<p><strong>¿Se paga doble o triple?</strong> Triple en total: 1 por el descanso y 2 por el servicio. En un sueldo mensual se agrega el doble.</p>
+<p><strong>¿Cuánto me deben pagar si trabajo un festivo?</strong> Tu salario diario normal más un salario doble por trabajar. En domingo, al menos 25% más sobre el salario diario.</p>
+<p><strong>¿Cuáles son los días festivos oficiales de 2027?</strong> Son 8, los de la tabla de arriba.</p>
+<p><strong>¿Es obligatorio trabajar en día festivo?</strong> El artículo 75 dice que trabajadores y patrones determinan cuántos trabajadores prestan servicio. Si no hay convenio, resuelve el Tribunal. Quien queda designado debe prestar el servicio y cobra el pago extra.</p>
+<p><strong>¿Qué pasa si trabajo un festivo y no me lo pagan?</strong> El artículo 516 dice que las acciones de trabajo prescriben en un año, contado desde el día siguiente a la fecha en que el pago era exigible. La <a href="https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso">Profedet</a> da orientación gratuita.</p>
+<p><strong>¿Si no trabajo un festivo me lo descuentan?</strong> No. Es un día de descanso con salario. Si trabajas menos horas que tu jornada, la calculadora prorratea el extra por horas. Es una estimación: la ley no detalla ese caso, revisa tu contrato.</p>
+
+<h2>Fuentes y aviso</h2>
+<p>Fuentes oficiales leídas el 2 de enero de 2027: LFT (artículos 71, 74, 75, 89 y 516), LGIPE, INE, Profedet y el <a href="https://dof.gob.mx/nota_detalle.php?codigo=5808309&amp;fecha=21/12/2026">DOF del 21 de diciembre de 2026</a> para el salario mínimo.</p>
+<p>Somos un estudio pequeño. Esta página se hizo con ayuda de IA y cada artículo citado se releyó en el sitio oficial. Si ves un error, abre un issue en este repositorio. Mira también la <a href="calculadora-horas-extra-2027.html">calculadora de horas extra 2027</a> y la <a href="salario-diario-integrado-2027.html">calculadora de salario diario integrado</a>.</p>
+
+<script>
+/* FESTIVOS-CALC-START */
+function calcFestivos(inp) {
+  var sal = Number(inp.salario), dias = Math.floor(Number(inp.dias)), dom = Math.floor(Number(inp.domingo) || 0);
+  var jor = Number(inp.jornada), hrs = Number(inp.horas);
+  if (!(sal > 0)) return { error: 'Escribe tu salario.' };
+  if (!(dias >= 1 && dias <= 8)) return { error: 'Escribe de 1 a 8 días festivos.' };
+  if (!(dom >= 0 && dom <= 1 && dom <= dias)) return { error: 'Solo el 6 de junio de 2027 cae en domingo: escribe 0 o 1.' };
+  if (!(jor >= 1 && jor <= 12)) return { error: 'La jornada va de 1 a 12 horas.' };
+  if (!(hrs > 0 && hrs <= 24)) return { error: 'Escribe las horas trabajadas.' };
+  var mensual = inp.tipo === 'diario' ? sal * 30 : sal;
+  var sd = mensual / 30;
+  var frac = Math.min(1, hrs / jor);
+  var extra1 = sd * 2 * frac;
+  var domTot = sd * 0.25 * frac * dom;
+  var extra = extra1 * dias + domTot;
+  return { sd: sd, extra1: extra1, dom: domTot, extra: extra, triple: sd * 3 * frac, mes: mensual + extra, quin: mensual / 2 + extra };
+}
+/* FESTIVOS-CALC-END */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  var m = function (x) { return fmt.format(Math.round(x * 100) / 100); };
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = calcFestivos({ salario: $('salario').value, tipo: $('tipo').value, dias: $('dias').value, domingo: $('domingo').value, jornada: $('jornada').value, horas: $('horas').value });
+    if (r.error) { $('error').textContent = r.error; $('out').hidden = true; return; }
+    $('error').textContent = '';
+    $('r-sd').textContent = m(r.sd);
+    $('r-extra1').textContent = m(r.extra1);
+    $('r-dom').textContent = m(r.dom);
+    $('r-extra').textContent = m(r.extra);
+    $('r-triple').textContent = m(r.triple);
+    $('r-mes').textContent = m(r.mes);
+    $('r-quin').textContent = m(r.quin);
+    $('out').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
